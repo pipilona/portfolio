@@ -290,11 +290,6 @@ const PROJECTS = [
   { title: "100 Events", info: "SETTERS Media — online magazine about careers, business and culture for a new generation of professionals.", role: "Special project design: art direction, key visual and longread layout.", platform: "Webflow", client: "SETTERS Media", logo: "images/logos/setters.svg", url: "https://www.setters.media/article/100", image: "images/covers/22-s100.jpg", live: { bg: "images/covers/22-s100-bg.jpg", ring: "images/covers/22-s100-ring.webp", x: 50, y: 53.386, w: 106.688, a0: 14.34, period: 200 }, extra: "" },
   { title: "SETTERS A-list 2025", info: "SETTERS Media — online magazine about careers, business and culture for a new generation of professionals.", role: "Flagship special project design: art direction, 3D key visual and layout.", platform: "Webflow", client: "SETTERS Media", logo: "images/logos/setters.svg", url: "https://www.setters.media/setters-a-list-2025", image: "images/covers/21-alist.jpg", extra: "" },
   { title: "Forecasts 2025", info: "SETTERS Media — online magazine about careers, business and culture for a new generation of professionals.", role: "Special project design: art direction, key visual and longread layout.", platform: "Webflow", client: "SETTERS Media", logo: "images/logos/setters.svg", url: "https://www.setters.media/bezotvetstvennye-prognozy/2025", image: "images/covers/23-prog25.jpg", extra: "" },
-  { title: "Stonetree", info: "Stonetree Holding — Dubai real estate group: rentals, sales, property management and servicing.", role: "Real estate platform design for web and mobile; visual guide, brand book, presentations, proposals, estimates, catalogs and all client materials.", platform: "", client: "Stonetree Holding", logo: "images/logos/stonetree.png", url: "https://stonetree.ae/", image: "images/covers/25-stonetree.jpg", extra: "" },
-  { title: "Aluminum Windows", info: "Aluminum Windows UAE — Dubai manufacturer of aluminium windows, doors and glazing with its own factory.", role: "Social media, website, client catalog, sales presentations, exhibition design and merch.", platform: "", client: "Aluminum Windows UAE", logo: "images/logos/aluminum.png", url: "https://aluminumwindows.ae/", image: "images/covers/26-aluminum.jpg", extra: "" },
-  { title: "Mosquito Nets", info: "Mosquito Nets Dubai — custom mosquito nets for windows, doors and villas across Dubai.", role: "Social media, website, client catalog, sales presentations, exhibition design and merch.", platform: "", client: "Mosquito Nets Dubai", logo: "images/logos/mosquito.png", url: "", image: "images/covers/27-mosquito.jpg", extra: "" },
-  { title: "Window Repair UAE", info: "Window Repair UAE — window, door and glass repair across the UAE since 2014.", role: "Social media, website, client catalog, sales presentations, exhibition design and merch.", platform: "", client: "Window Repair UAE", logo: "images/logos/windowrepair.png", url: "", image: "images/covers/28-windowrepair.jpg", extra: "" },
-  { title: "Dealer’s Voice", info: "Podcast about construction, business and money — live discussions in Saint Petersburg and Dubai.", role: "Podcast identity and website design.", platform: "", client: "Dealer’s Voice", logoText: "Dealer’s Voice", url: "", image: "images/covers/29-dealers.jpg", extra: "" },
 ];
 
 /* Анимированные обложки. Ключ — номер проекта (с 0) в списке выше.
@@ -324,8 +319,11 @@ const ANIM = {
   23: { fx: "glow" },
   26: { rec: "rec_alist" },  // запись с сайта: наведение на карточки героев
   27: { bg: "#f2f2f2", layers: [["n_7_9593", 15.812, 4.928, 68.375, 95.072, "a-sink"]] },
-  32: { layers: [["f28_0", ...FULL], ["n_13_21219", 34.866, 11.873, 55.163, 88.127, "a-tablet"]] },
 };
+// hidden projects stay in this file but never reach the page; animation keys follow the visible order
+{ const keep = [], map = {}; PROJECTS.forEach((p, i) => { if (!p.hidden) { map[i] = keep.length; keep.push(p); } });
+  const re = {}; for (const k in ANIM) if (k in map) re[map[k]] = ANIM[k];
+  PROJECTS.length = 0; PROJECTS.push(...keep); for (const k in ANIM) delete ANIM[k]; Object.assign(ANIM, re); }
 /* ========================================================= */
 
 const $ = s => document.querySelector(s);
@@ -627,78 +625,10 @@ function switchView(v){
 }
 document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => switchView(b.dataset.view));
 
-/* ---------- Mosquito Nets cover: blocks fall like tetris and build a net, then the net slides open ---------- */
-const MESH = (() => {
-  const C = 30, R = 15, CYCLE = 9.5;                 // net cells; seconds per loop
-  const GOLD = [214, 176, 98], logo = new Image(); logo.src = "images/logos/mosquito.png";
-  // split the net into tetris pieces, filled from the bottom row up
-  const SHAPES = [[[0,0],[1,0],[2,0],[3,0]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[0,1],[1,1],[2,1]],[[2,0],[0,1],[1,1],[2,1]],
-                  [[1,0],[0,1],[1,1],[2,1]],[[1,0],[2,0],[0,1],[1,1]],[[-1,0],[0,0],[0,1],[1,1]],[[0,0],[1,0],[2,0]],[[0,0],[1,0]],[[0,0]]];
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const own = Array.from({length: R}, () => Array(C).fill(-1)), pieces = [];
-  for (let r = R - 1; r >= 0; r--) for (let c = 0; c < C; c++) {
-    if (own[r][c] >= 0) continue;
-    const order = SHAPES.slice(0, 7).sort(() => rnd() - .5).concat(SHAPES.slice(7));
-    for (const sh of order) {
-      // shapes are drawn top-down; anchor the piece so its bottom sits on row r
-      const h = Math.max(...sh.map(p => p[1])), cells = sh.map(([x, y]) => [c + x, r - h + y]);
-      if (cells.every(([x, y]) => x >= 0 && x < C && y >= 0 && y <= r && own[y][x] < 0)) {
-        cells.forEach(([x, y]) => own[y][x] = pieces.length); pieces.push({cells, low: r}); break;
-      }
-    }
-  }
-  pieces.forEach((p, i) => { p.order = i + rnd() * 6; p.hue = rnd(); });
-  pieces.sort((a, b) => a.order - b.order).forEach((p, i, a) => p.t0 = 0.25 + i / a.length * 3.6);
-  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function draw(cv, now) {
-    const box = cv.getBoundingClientRect(); if (!box.width) return;
-    const dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(box.width * dpr), H = Math.round(box.height * dpr);
-    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-    const g = cv.getContext("2d"), t = reduce ? 5 : (now / 1000) % CYCLE;
-    // room and window opening
-    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#232221"); bg.addColorStop(1, "#141413");
-    g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    const cell = Math.floor(Math.min(W * .62 / C, H * .74 / R)), fw = cell * C, fh = cell * R;
-    const fx = Math.round((W - fw) / 2), fy = Math.round((H - fh) / 2 + H * .02), lw = Math.max(2, cell * .14);
-    // what is behind the net: dusk light and the logo
-    const sky = g.createLinearGradient(0, fy, 0, fy + fh); sky.addColorStop(0, "#3a3326"); sky.addColorStop(1, "#1f1c17");
-    g.fillStyle = sky; g.fillRect(fx, fy, fw, fh);
-    // net halves slide apart in the second scene, close again before the loop restarts
-    const open = t < 5.4 ? 0 : t < 7 ? ease((t - 5.4) / 1.6) : t < 8.6 ? 1 : 1 - ease(Math.min(1, (t - 8.6) / .9));
-    // the logo waits behind the net and comes up as it opens
-    if (logo.complete && logo.naturalWidth) { const lw2 = fw * .42, lh = lw2 * logo.naturalHeight / logo.naturalWidth;
-      g.globalAlpha = .08 + .92 * open; g.drawImage(logo, fx + (fw - lw2) / 2, fy + (fh - lh) / 2, lw2, lh); g.globalAlpha = 1; }
-    const fade = t > 8.6 ? 1 - Math.min(1, (t - 8.6) / .9) : 1;
-    g.save(); g.beginPath(); g.rect(fx, fy, fw, fh); g.clip();
-    for (const p of pieces) {
-      const k = Math.min(1, Math.max(0, (t - p.t0) / .55)); if (k <= 0) continue;
-      const fall = (1 - k * k) * (fy + fh * .9);      // gravity: accelerates down into place
-      const settled = t > 4.6 ? Math.min(1, (t - 4.6) / .7) : 0;
-      for (const [x, y] of p.cells) {
-        const half = x < C / 2 ? -1 : 1, dx = half * open * (fw / 2 + cell);
-        const px = fx + x * cell + dx, py = fy + y * cell - fall;
-        const a = .18 + p.hue * .25;
-        g.globalAlpha = fade;
-        g.fillStyle = `rgba(${GOLD},${a * (1 - settled * .85)})`; g.fillRect(px + 1, py + 1, cell - 2, cell - 2);
-        g.strokeStyle = `rgba(${GOLD},${.55 + .45 * settled})`; g.lineWidth = Math.max(1, dpr * .9);
-        g.strokeRect(px + .5, py + .5, cell - 1, cell - 1);
-      }
-    }
-    g.restore(); g.globalAlpha = 1;
-    // the frame of the opening
-    g.strokeStyle = "#4a4743"; g.lineWidth = lw; g.strokeRect(fx - lw / 2, fy - lw / 2, fw + lw, fh + lw);
-    g.strokeStyle = "rgba(255,255,255,.08)"; g.lineWidth = Math.max(1, dpr); g.strokeRect(fx - lw, fy - lw, fw + lw * 2, fh + lw * 2);
-  }
-  return now => document.querySelectorAll("canvas.cv-mesh").forEach(cv => {
-    const m = cv.parentElement; if (m.classList.contains("off") || cv.closest(".view.hidden")) return; draw(cv, now);
-  });
-})();
-
 /* ---------- loop ---------- */
 function loop(){
   const L = S.list; L.cur += (L.target - L.cur) * .12; if (Math.abs(L.target - L.cur) < .05) L.cur = L.target;
-  renderList(); renderGrid(); renderCursor(); MESH(performance.now());
+  renderList(); renderGrid(); renderCursor();
   requestAnimationFrame(loop);
 }
 function build(){ buildList(); buildGrid(); active = -1; }
