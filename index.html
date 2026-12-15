@@ -262,6 +262,8 @@ const SITE = {
 
 const PROJECTS = [
   // порядок и обложки — из Figma (Portfolio Covers); logo — логотип клиента для колонки Info
+  { title: "True or False", info: "Alice AI — Yandex’s AI assistant.", role: "Special project for SETTERS Media about shopping with AI: art direction, key visual and longread design.", platform: "Webflow", client: "Yandex Alice AI", logo: "images/logos/alisa-ai.svg", url: "https://www.setters.media/article/ai-shopping-true-or-false", image: "images/covers/34-alisa.jpg", extra: "" },
+  { title: "Career in Retail", info: "Magnit — one of Russia’s largest retail chains.", role: "Special project for SETTERS Media: interactive guide to careers at Magnit — art direction and longread design.", platform: "Webflow", client: "Magnit", logo: "images/logos/magnit.svg", url: "https://www.setters.media/article/magnit-career-tech-guide", image: "images/covers/35-magnit.jpg", extra: "" },
   { title: "Co-lab", info: "Conference on health and longevity management, bringing together a wide audience and the medical expert community.", role: "Navigation map and big-screen presentations for every speaker of the event.", platform: "WordPress", client: "Co-lab", logo: "images/logos/colab.png", url: "https://co-lab.pro/", image: "images/covers/01-colab.jpg", extra: "" },
   { title: "Business on the Face", info: "ATOL — Russian developer of cash registers and retail automation solutions.", role: "Special project for SETTERS Media: art direction, key visual and longread design.", platform: "", client: "ATOL", logo: "images/logos/atol.png", url: "https://www.setters.media/article/byuti-rynok-rossii-2026-trendy-i-krizis", image: "images/covers/32-atol.jpg", extra: "" },
   { title: "Work & Hobbies", info: "T2 — Russian mobile operator.", role: "Special project design: art direction, key visual and longread layout.", platform: "Webflow", client: "T2", logo: "images/logos/t2.png", url: "https://www.setters.media/article/work-and-hobbies", image: "images/covers/02-hobbies.jpg", extra: "" },
@@ -299,26 +301,26 @@ const PROJECTS = [
 const A = "images/covers/anim/";
 const FULL = [0, 0, 100, 100];
 const ANIM = {
-  0:  { layers: [["n_3_403", ...FULL, "a-breathe"], ["f00_0", ...FULL]] },
-  2:  { layers: [["n_4_19511", 0, 0, 50.99, 100, "a-water", "clip"], ["f01_0", ...FULL]] },
-  3:  { layers: [["f02_0", ...FULL], ["n_6_3365", 33.177, 20.413, 41.094, 79.026, "a-stride", "ob"], ["n_6_3361", 76.823, 37.74, 11.042, 21.234, "a-floatspin"]] },
-  4:  { layers: [["f03_0", ...FULL], ["f03_1", ...FULL, "a-draw"]] },
-  8:  { layers: [["f07_0", ...FULL], ["n_10_10926", 58.333, 38.064, 20.402, 28.736, "a-card", "", 0], ["n_10_10930", 60.583, 25.921, 21.228, 31.93, "a-card", "", -0.9], ["n_10_10932", 65.357, 23.319, 20.575, 27.731, "a-card", "", -1.8], ["n_10_10936", 68.695, 13.878, 21.769, 32.744, "a-card", "", -2.7], ["n_10_10938", 73.388, 7.876, 18.934, 32.691, "a-card", "", -3.6]] },
-  9:  { bg: "#f2f2f2", layers: [["n_6_5143", 76.875, 5.409, 23.125, 76.153, "a-hang", "", -1], ["n_6_5193", 50.313, 33.173, 25.55, 61.419, "a-hang", "", -3], ["n_6_5253", 0, 31.851, 17.008, 61.419, "a-hang", "", -2], ["n_6_5441", 0, 33.173, 16.988, 61.419, "a-hang", "", -2], ["n_6_5325", 17.982, 5.409, 31.68, 76.153, "a-hang", "", -4.5]] },
-  10: { rec: "rec_dar" },   // запись с сайта: наведение подсвечивает персонажа, клик открывает подсказку
-  11: { layers: [["jet_base", ...FULL], ["jet_star", 34.61, 10.28, 15.34, 29.49, "a-star"], ["jet_spiral", 0, 43.16, 11.09, 26.32, "a-spring"]] },  // двигаются только звёздочка и спираль
-  12: { fx: "sheen" },
-  14: { bg: "#f0f0f0", layers: [["f15_0", ...FULL, "a-drift"], ["n_6_9469", 0.982, 0, 52.254, 100, "a-breath", "ob", 0], ["n_6_9470", 46.607, 0, 53.393, 100, "a-breath", "ob", -3]] },
-  15: { bg: "#000", layers: [["f16_0", ...FULL, "a-pattern"], ["n_6_8517", 19.14, 5.273, 68.646, 94.727, "a-breath", "ob"]] },
-  16: { bg: "#1e1e20", layers: [["n_11_14938", 2.857, 4.207, 29.571, 82.418, "a-float", "", 0], ["n_11_14909", 35.214, 4.207, 29.571, 82.418, "a-float", "", -1.8], ["n_11_14929", 67.571, 4.207, 29.571, 82.418, "a-float", "", -3.6], ["f05_0", ...FULL]] },
-  17: { layers: [["f06_0", ...FULL], ["n_11_14662", 26.25, 0, 47.475, 61.347, "a-grow", "ot"]] },
-  18: { layers: [["f09_0", ...FULL], ["n_13_17564", 12.375, 34.736, 43.065, 65.264, "a-down"], ["n_13_17562", 27.938, 0, 52.875, 57.332, "a-up"]] },
-  19: { fx: "liquid" },
-  20: { rec: "rec_voice_fox" },  // запись первого экрана спецпроекта на thevoicemag.ru
-  22: { layers: [["rec_wiam", 10.585, 0, 78.83, 100, "", "round"]] },  // запись первого экрана wiam.group, вместе с бегущей строкой
-  23: { fx: "glow" },
-  26: { rec: "rec_alist" },  // запись с сайта: наведение на карточки героев
-  27: { bg: "#f2f2f2", layers: [["n_7_9593", 15.812, 4.928, 68.375, 95.072, "a-sink"]] },
+  2:  { layers: [["n_3_403", ...FULL, "a-breathe"], ["f00_0", ...FULL]] },
+  4:  { layers: [["n_4_19511", 0, 0, 50.99, 100, "a-water", "clip"], ["f01_0", ...FULL]] },
+  5:  { layers: [["f02_0", ...FULL], ["n_6_3365", 33.177, 20.413, 41.094, 79.026, "a-stride", "ob"], ["n_6_3361", 76.823, 37.74, 11.042, 21.234, "a-floatspin"]] },
+  6:  { layers: [["f03_0", ...FULL], ["f03_1", ...FULL, "a-draw"]] },
+  10: { layers: [["f07_0", ...FULL], ["n_10_10926", 58.333, 38.064, 20.402, 28.736, "a-card", "", 0], ["n_10_10930", 60.583, 25.921, 21.228, 31.93, "a-card", "", -0.9], ["n_10_10932", 65.357, 23.319, 20.575, 27.731, "a-card", "", -1.8], ["n_10_10936", 68.695, 13.878, 21.769, 32.744, "a-card", "", -2.7], ["n_10_10938", 73.388, 7.876, 18.934, 32.691, "a-card", "", -3.6]] },
+  11: { bg: "#f2f2f2", layers: [["n_6_5143", 76.875, 5.409, 23.125, 76.153, "a-hang", "", -1], ["n_6_5193", 50.313, 33.173, 25.55, 61.419, "a-hang", "", -3], ["n_6_5253", 0, 31.851, 17.008, 61.419, "a-hang", "", -2], ["n_6_5441", 0, 33.173, 16.988, 61.419, "a-hang", "", -2], ["n_6_5325", 17.982, 5.409, 31.68, 76.153, "a-hang", "", -4.5]] },
+  12: { rec: "rec_dar" },   // запись с сайта: наведение подсвечивает персонажа, клик открывает подсказку
+  13: { layers: [["jet_base", ...FULL], ["jet_star", 34.61, 10.28, 15.34, 29.49, "a-star"], ["jet_spiral", 0, 43.16, 11.09, 26.32, "a-spring"]] },  // двигаются только звёздочка и спираль
+  14: { fx: "sheen" },
+  16: { bg: "#f0f0f0", layers: [["f15_0", ...FULL, "a-drift"], ["n_6_9469", 0.982, 0, 52.254, 100, "a-breath", "ob", 0], ["n_6_9470", 46.607, 0, 53.393, 100, "a-breath", "ob", -3]] },
+  17: { bg: "#000", layers: [["f16_0", ...FULL, "a-pattern"], ["n_6_8517", 19.14, 5.273, 68.646, 94.727, "a-breath", "ob"]] },
+  18: { bg: "#1e1e20", layers: [["n_11_14938", 2.857, 4.207, 29.571, 82.418, "a-float", "", 0], ["n_11_14909", 35.214, 4.207, 29.571, 82.418, "a-float", "", -1.8], ["n_11_14929", 67.571, 4.207, 29.571, 82.418, "a-float", "", -3.6], ["f05_0", ...FULL]] },
+  19: { layers: [["f06_0", ...FULL], ["n_11_14662", 26.25, 0, 47.475, 61.347, "a-grow", "ot"]] },
+  20: { layers: [["f09_0", ...FULL], ["n_13_17564", 12.375, 34.736, 43.065, 65.264, "a-down"], ["n_13_17562", 27.938, 0, 52.875, 57.332, "a-up"]] },
+  21: { fx: "liquid" },
+  22: { rec: "rec_voice_fox" },  // запись первого экрана спецпроекта на thevoicemag.ru
+  24: { layers: [["rec_wiam", 10.585, 0, 78.83, 100, "", "round"]] },  // запись первого экрана wiam.group, вместе с бегущей строкой
+  25: { fx: "glow" },
+  28: { rec: "rec_alist" },  // запись с сайта: наведение на карточки героев
+  29: { bg: "#f2f2f2", layers: [["n_7_9593", 15.812, 4.928, 68.375, 95.072, "a-sink"]] },
 };
 // hidden projects stay in this file but never reach the page; animation keys follow the visible order
 { const keep = [], map = {}; PROJECTS.forEach((p, i) => { if (!p.hidden) { map[i] = keep.length; keep.push(p); } });
