@@ -289,9 +289,6 @@ const PROJECTS = [
   { title: "WIAM Group", info: "Singapore-based fintech group building online credit and installment finance for growing markets.", role: "Corporate website design.", platform: "", client: "WIAM Group", logo: "images/logos/wiam.png", url: "https://wiam.group/", image: "images/covers/19-wiam.jpg", extra: "" },
   { title: "Hypernova Fund", info: "Venture fund investing in early-stage startups of the space economy.", role: "Website design and visual concept.", platform: "Framer", client: "Hypernova Fund", logo: "images/logos/hypernova.png", url: "https://www.hypernovafund.vc", image: "images/covers/20-hypernova.jpg", extra: "" },
   { title: "Nova Noir", info: "Beauty salon in Business Bay, Dubai.", role: "Visual identity for the salon’s social media.", platform: "", client: "Nova Noir", logo: "images/logos/novanoir.png", url: "", image: "images/covers/24-novanoir.jpg", extra: "" },
-  { title: "100 Events", info: "SETTERS Media — online magazine about careers, business and culture for a new generation of professionals.", role: "Special project for SETTERS Media: key visual and longread layout.", platform: "Webflow", client: "SETTERS Media", logo: "images/logos/setters.svg", url: "https://www.setters.media/article/100", image: "images/covers/22-s100.jpg", live: { bg: "images/covers/22-s100-bg.jpg", ring: "images/covers/22-s100-ring.webp", x: 50, y: 53.386, w: 106.688, a0: 14.34, period: 200 }, extra: "" },
-  { title: "SETTERS A-list 2025", info: "SETTERS Media — online magazine about careers, business and culture for a new generation of professionals.", role: "Flagship special project for SETTERS Media: 3D key visual and layout.", platform: "Webflow", client: "SETTERS Media", logo: "images/logos/setters.svg", url: "https://www.setters.media/setters-a-list-2025", image: "images/covers/21-alist.jpg", extra: "" },
-  { title: "Forecasts 2025", info: "SETTERS Media — online magazine about careers, business and culture for a new generation of professionals.", role: "Special project for SETTERS Media: key visual and longread layout.", platform: "Webflow", client: "SETTERS Media", logo: "images/logos/setters.svg", url: "https://www.setters.media/bezotvetstvennye-prognozy/2025", image: "images/covers/23-prog25.jpg", extra: "" },
 ];
 
 /* Анимированные обложки. Ключ — номер проекта (с 0) в списке выше.
@@ -319,8 +316,6 @@ const ANIM = {
   22: { rec: "rec_voice_fox" },  // запись первого экрана спецпроекта на thevoicemag.ru
   24: { layers: [["rec_wiam", 10.585, 0, 78.83, 100, "", "round"]] },  // запись первого экрана wiam.group, вместе с бегущей строкой
   25: { fx: "glow" },
-  28: { rec: "rec_alist" },  // запись с сайта: наведение на карточки героев
-  29: { bg: "#f2f2f2", layers: [["n_7_9593", 15.812, 4.928, 68.375, 95.072, "a-sink"]] },
 };
 // hidden projects stay in this file but never reach the page; animation keys follow the visible order
 { const keep = [], map = {}; PROJECTS.forEach((p, i) => { if (!p.hidden) { map[i] = keep.length; keep.push(p); } });
