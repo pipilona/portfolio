@@ -262,6 +262,7 @@ const SITE = {
 
 const PROJECTS = [
   // порядок и обложки — из Figma (Portfolio Covers); logo — логотип клиента для колонки Info
+  { title: "Domino Effect", info: "T2 — Russian mobile operator.", role: "Special project for T2 about digital tools that keep a business running: key visual and longread design.", platform: "Webflow", client: "T2", logo: "images/logos/t2.png", url: "https://www.setters.media/article/effekt-domino-instrumenty-dlya-biznesa", image: "images/covers/37-domino.jpg", extra: "" },
   { title: "True or False", info: "Alice AI — Yandex’s AI assistant.", role: "Special project for Yandex Alice AI about shopping with AI: key visual, longread design and social media posts.", platform: "Webflow", client: "Yandex Alice AI", logo: "images/logos/alisa-ai.svg", url: "https://www.setters.media/article/ai-shopping-true-or-false", image: "images/covers/34-alisa-black.jpg", extra: "" },
   { title: "Career in Retail", info: "Magnit — one of Russia’s largest retail chains.", role: "Special project for Magnit: interactive guide to careers at Magnit — key visual, longread design and social media posts.", platform: "Webflow", client: "Magnit", logo: "images/logos/magnit.svg", url: "https://www.setters.media/article/magnit-career-tech-guide", image: "images/covers/35-magnit.jpg", extra: "" },
   { title: "Co-lab", info: "Conference on health and longevity management, bringing together a wide audience and the medical expert community.", role: "Navigation map and big-screen presentations for every speaker of the event.", platform: "WordPress", client: "Co-lab", logo: "images/logos/colab.png", url: "https://co-lab.pro/", image: "images/covers/01-colab.jpg", extra: "" },
@@ -298,23 +299,23 @@ const PROJECTS = [
 const A = "images/covers/anim/";
 const FULL = [0, 0, 100, 100];
 const ANIM = {
-  2:  { layers: [["n_3_403", ...FULL, "a-breathe"], ["f00_0", ...FULL]] },
-  4:  { layers: [["n_4_19511", 0, 0, 50.99, 100, "a-water", "clip"], ["f01_0", ...FULL]] },
-  5:  { layers: [["f02_0", ...FULL], ["n_6_3365", 33.177, 20.413, 41.094, 79.026, "a-stride", "ob"], ["n_6_3361", 76.823, 37.74, 11.042, 21.234, "a-floatspin"]] },
-  6:  { layers: [["f03_0", ...FULL], ["f03_1", ...FULL, "a-draw"]] },
-  10: { layers: [["f07_0", ...FULL], ["n_10_10926", 58.333, 38.064, 20.402, 28.736, "a-card", "", 0], ["n_10_10930", 60.583, 25.921, 21.228, 31.93, "a-card", "", -0.9], ["n_10_10932", 65.357, 23.319, 20.575, 27.731, "a-card", "", -1.8], ["n_10_10936", 68.695, 13.878, 21.769, 32.744, "a-card", "", -2.7], ["n_10_10938", 73.388, 7.876, 18.934, 32.691, "a-card", "", -3.6]] },
-  12: { rec: "rec_dar" },   // запись с сайта: наведение подсвечивает персонажа, клик открывает подсказку
-  13: { layers: [["jet_base", ...FULL], ["jet_star", 34.61, 10.28, 15.34, 29.49, "a-star"], ["jet_spiral", 0, 43.16, 11.09, 26.32, "a-spring"]] },  // двигаются только звёздочка и спираль
-  14: { fx: "sheen" },
-  16: { bg: "#f0f0f0", layers: [["f15_0", ...FULL, "a-drift"], ["n_6_9469", 0.982, 0, 52.254, 100, "a-breath", "ob", 0], ["n_6_9470", 46.607, 0, 53.393, 100, "a-breath", "ob", -3]] },
-  17: { bg: "#000", layers: [["f16_0", ...FULL, "a-pattern"], ["n_6_8517", 19.14, 5.273, 68.646, 94.727, "a-breath", "ob"]] },
-  18: { bg: "#1e1e20", layers: [["n_11_14938", 2.857, 4.207, 29.571, 82.418, "a-float", "", 0], ["n_11_14909", 35.214, 4.207, 29.571, 82.418, "a-float", "", -1.8], ["n_11_14929", 67.571, 4.207, 29.571, 82.418, "a-float", "", -3.6], ["f05_0", ...FULL]] },
-  19: { layers: [["f06_0", ...FULL], ["n_11_14662", 26.25, 0, 47.475, 61.347, "a-grow", "ot"]] },
-  20: { layers: [["f09_0", ...FULL], ["n_13_17564", 12.375, 34.736, 43.065, 65.264, "a-down"], ["n_13_17562", 27.938, 0, 52.875, 57.332, "a-up"]] },
-  21: { fx: "liquid" },
-  22: { rec: "rec_voice_fox" },  // запись первого экрана спецпроекта на thevoicemag.ru
-  24: { layers: [["rec_wiam", 10.585, 0, 78.83, 100, "", "round"]] },  // запись первого экрана wiam.group, вместе с бегущей строкой
-  25: { fx: "glow" },
+  3:  { layers: [["n_3_403", ...FULL, "a-breathe"], ["f00_0", ...FULL]] },
+  5:  { layers: [["n_4_19511", 0, 0, 50.99, 100, "a-water", "clip"], ["f01_0", ...FULL]] },
+  6:  { layers: [["f02_0", ...FULL], ["n_6_3365", 33.177, 20.413, 41.094, 79.026, "a-stride", "ob"], ["n_6_3361", 76.823, 37.74, 11.042, 21.234, "a-floatspin"]] },
+  7:  { layers: [["f03_0", ...FULL], ["f03_1", ...FULL, "a-draw"]] },
+  11: { layers: [["f07_0", ...FULL], ["n_10_10926", 58.333, 38.064, 20.402, 28.736, "a-card", "", 0], ["n_10_10930", 60.583, 25.921, 21.228, 31.93, "a-card", "", -0.9], ["n_10_10932", 65.357, 23.319, 20.575, 27.731, "a-card", "", -1.8], ["n_10_10936", 68.695, 13.878, 21.769, 32.744, "a-card", "", -2.7], ["n_10_10938", 73.388, 7.876, 18.934, 32.691, "a-card", "", -3.6]] },
+  13: { rec: "rec_dar" },   // запись с сайта: наведение подсвечивает персонажа, клик открывает подсказку
+  14: { layers: [["jet_base", ...FULL], ["jet_star", 34.61, 10.28, 15.34, 29.49, "a-star"], ["jet_spiral", 0, 43.16, 11.09, 26.32, "a-spring"]] },  // двигаются только звёздочка и спираль
+  15: { fx: "sheen" },
+  17: { bg: "#f0f0f0", layers: [["f15_0", ...FULL, "a-drift"], ["n_6_9469", 0.982, 0, 52.254, 100, "a-breath", "ob", 0], ["n_6_9470", 46.607, 0, 53.393, 100, "a-breath", "ob", -3]] },
+  18: { bg: "#000", layers: [["f16_0", ...FULL, "a-pattern"], ["n_6_8517", 19.14, 5.273, 68.646, 94.727, "a-breath", "ob"]] },
+  19: { bg: "#1e1e20", layers: [["n_11_14938", 2.857, 4.207, 29.571, 82.418, "a-float", "", 0], ["n_11_14909", 35.214, 4.207, 29.571, 82.418, "a-float", "", -1.8], ["n_11_14929", 67.571, 4.207, 29.571, 82.418, "a-float", "", -3.6], ["f05_0", ...FULL]] },
+  20: { layers: [["f06_0", ...FULL], ["n_11_14662", 26.25, 0, 47.475, 61.347, "a-grow", "ot"]] },
+  21: { layers: [["f09_0", ...FULL], ["n_13_17564", 12.375, 34.736, 43.065, 65.264, "a-down"], ["n_13_17562", 27.938, 0, 52.875, 57.332, "a-up"]] },
+  22: { fx: "liquid" },
+  23: { rec: "rec_voice_fox" },  // запись первого экрана спецпроекта на thevoicemag.ru
+  25: { layers: [["rec_wiam", 10.585, 0, 78.83, 100, "", "round"]] },  // запись первого экрана wiam.group, вместе с бегущей строкой
+  26: { fx: "glow" },
 };
 // hidden projects stay in this file but never reach the page; animation keys follow the visible order
 { const keep = [], map = {}; PROJECTS.forEach((p, i) => { if (!p.hidden) { map[i] = keep.length; keep.push(p); } });
