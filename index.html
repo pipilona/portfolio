@@ -262,7 +262,7 @@ const SITE = {
 
 const PROJECTS = [
   // порядок и обложки — из Figma (Portfolio Covers); logo — логотип клиента для колонки Info
-  { title: "Domino Effect", info: "T2 — Russian mobile operator.", role: "Special project for T2 about digital tools that keep a business running: key visual and longread design.", platform: "Webflow", client: "T2", logo: "images/logos/t2.png", url: "https://www.setters.media/article/effekt-domino-instrumenty-dlya-biznesa", image: "images/covers/37-domino.jpg", extra: "" },
+  { title: "Domino Effect", info: "T2 — Russian mobile operator.", role: "Special project for T2 about digital tools that keep a business running: key visual and longread design.", platform: "Webflow", client: "T2", logo: "images/logos/t2.png", url: "https://www.setters.media/article/effekt-domino-instrumenty-dlya-biznesa", image: "images/covers/38-domino-run.jpg", extra: "" },
   { title: "True or False", info: "Alice AI — Yandex’s AI assistant.", role: "Special project for Yandex Alice AI about shopping with AI: key visual, longread design and social media posts.", platform: "Webflow", client: "Yandex Alice AI", logo: "images/logos/alisa-ai.svg", url: "https://www.setters.media/article/ai-shopping-true-or-false", image: "images/covers/34-alisa-black.jpg", extra: "" },
   { title: "Career in Retail", info: "Magnit — one of Russia’s largest retail chains.", role: "Special project for Magnit: interactive guide to careers at Magnit — key visual, longread design and social media posts.", platform: "Webflow", client: "Magnit", logo: "images/logos/magnit.svg", url: "https://www.setters.media/article/magnit-career-tech-guide", image: "images/covers/35-magnit.jpg", extra: "" },
   { title: "Co-lab", info: "Conference on health and longevity management, bringing together a wide audience and the medical expert community.", role: "Navigation map and big-screen presentations for every speaker of the event.", platform: "WordPress", client: "Co-lab", logo: "images/logos/colab.png", url: "https://co-lab.pro/", image: "images/covers/01-colab.jpg", extra: "" },
@@ -299,7 +299,7 @@ const PROJECTS = [
 const A = "images/covers/anim/";
 const FULL = [0, 0, 100, 100];
 const ANIM = {
-  0:  { rec: "rec_domino" },  // очки падают коту на нос, тумблер щелкает в OFF, все летит кувырком
+  0:  { vid: "vid_domino_run" },  // петля: кот роняет домино, летит кувырком, приземляется, ряд встает на место
   3:  { layers: [["n_3_403", ...FULL, "a-breathe"], ["f00_0", ...FULL]] },
   5:  { layers: [["n_4_19511", 0, 0, 50.99, 100, "a-water", "clip"], ["f01_0", ...FULL]] },
   6:  { layers: [["f02_0", ...FULL], ["n_6_3365", 33.177, 20.413, 41.094, 79.026, "a-stride", "ob"], ["n_6_3361", 76.823, 37.74, 11.042, 21.234, "a-floatspin"]] },
@@ -334,6 +334,8 @@ function media(p, i){
     return `<div class="media live"><img class="bg" src="${esc(L.bg)}" alt="${esc(p.title)}"><img class="ring" src="${esc(L.ring)}" alt="" style="left:${L.x}%;top:${L.y}%;width:${L.w}%;--a0:${L.a0}deg;animation-duration:${L.period}s"></div>`; }
   const an = ANIM[i];
   if (an && an.canvas) return `<div class="media live anim" role="img" aria-label="${esc(p.title)}"><canvas class="cv-${an.canvas}"></canvas></div>`;
+  // muted looping video; the static cover is its poster if autoplay is blocked
+  if (an && an.vid) return `<div class="media live anim" style="background:url(${esc(p.image)}) center/cover"><video class="base" src="${A}${an.vid}.mp4" poster="${esc(p.image)}" autoplay loop muted playsinline disablepictureinpicture aria-label="${esc(p.title)}"></video></div>`;
   if (an && an.rec) return `<div class="media live anim" style="background:url(${esc(p.image)}) center/cover"><img class="base" src="${A}${an.rec}.webp" alt="${esc(p.title)}"></div>`;
   if (an && an.fx){
     const extra = an.fx === "liquid" ? `<img class="flow" src="${esc(p.image)}" alt="">` : "";
