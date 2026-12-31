@@ -299,6 +299,7 @@ const PROJECTS = [
 const A = "images/covers/anim/";
 const FULL = [0, 0, 100, 100];
 const ANIM = {
+  0:  { rec: "rec_domino" },  // очки падают коту на нос, тумблер щелкает в OFF, все летит кувырком
   3:  { layers: [["n_3_403", ...FULL, "a-breathe"], ["f00_0", ...FULL]] },
   5:  { layers: [["n_4_19511", 0, 0, 50.99, 100, "a-water", "clip"], ["f01_0", ...FULL]] },
   6:  { layers: [["f02_0", ...FULL], ["n_6_3365", 33.177, 20.413, 41.094, 79.026, "a-stride", "ob"], ["n_6_3361", 76.823, 37.74, 11.042, 21.234, "a-floatspin"]] },
@@ -333,7 +334,7 @@ function media(p, i){
     return `<div class="media live"><img class="bg" src="${esc(L.bg)}" alt="${esc(p.title)}"><img class="ring" src="${esc(L.ring)}" alt="" style="left:${L.x}%;top:${L.y}%;width:${L.w}%;--a0:${L.a0}deg;animation-duration:${L.period}s"></div>`; }
   const an = ANIM[i];
   if (an && an.canvas) return `<div class="media live anim" role="img" aria-label="${esc(p.title)}"><canvas class="cv-${an.canvas}"></canvas></div>`;
-  if (an && an.rec) return `<div class="media live anim"><img class="base" src="${A}${an.rec}.webp" alt="${esc(p.title)}"></div>`;
+  if (an && an.rec) return `<div class="media live anim" style="background:url(${esc(p.image)}) center/cover"><img class="base" src="${A}${an.rec}.webp" alt="${esc(p.title)}"></div>`;
   if (an && an.fx){
     const extra = an.fx === "liquid" ? `<img class="flow" src="${esc(p.image)}" alt="">` : "";
     return `<div class="media live anim fx-${an.fx}"><img class="base" src="${esc(p.image)}" alt="${esc(p.title)}">${extra}</div>`;
